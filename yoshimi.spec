@@ -2,13 +2,13 @@
 
 Summary:	ZynAddSubFX with improved RT capacities
 Name:		yoshimi
-Version:	2.3.6.4
+Version:	2.3.6.6
 Release:	1
-License:	GPLv2+
+License:	GPL-2.0-or-later
 Group:	Sound
 Url:		https://yoshimi.sourceforge.io/
 Source0:	https://github.com/Yoshimi/yoshimi/archive/%{name}-%{version}.tar.gz
-BuildRequires:	cmake 
+BuildRequires:	cmake  >= 3.12
 BuildRequires:	desktop-file-utils
 BuildRequires:	fltk-fluid
 BuildRequires:	make
@@ -17,23 +17,25 @@ BuildRequires:	fltk-devel
 BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(cairo)
 BuildRequires:	pkgconfig(fftw3)
-BuildRequires:	pkgconfig(fontconfig) 
+BuildRequires:	pkgconfig(fontconfig) >= 0.22
 BuildRequires:	pkgconfig(glu)
 BuildRequires:	pkgconfig(jack)
 BuildRequires:	pkgconfig(lv2)
-BuildRequires:	pkgconfig(mxml)
+BuildRequires:	pkgconfig(mxml4)
 BuildRequires:	pkgconfig(ncurses)
 BuildRequires:	pkgconfig(readline)
 BuildRequires:	pkgconfig(sndfile)
 BuildRequires:	pkgconfig(x11)
+BuildRequires:	pkgconfig(xext)
 BuildRequires:	pkgconfig(zlib)
 
 %description
 Yoshimi is the legendary and powerful ZynAddSubFX multitimbral standalone
-synthesizer, but with improved realtime capacities. Yoshimi can use
+synthesizer, but with improved real-time capacities. Yoshimi can use
 either ALSA or JACK for both Audio and MIDI, the default now being JACK.
 
 %files
+%license COPYING
 %doc %{_datadir}/doc/%{name}/
 %{_bindir}/%{name}
 %{_libdir}/lv2/%{name}.lv2/
@@ -50,6 +52,9 @@ either ALSA or JACK for both Audio and MIDI, the default now being JACK.
 
 %prep
 %autosetup -p1
+
+# Fix FSF address
+sed -i 's/51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA/31 Milk Street, # 960789, Boston, MA 02196, USA/g' COPYING
 
 
 %build
